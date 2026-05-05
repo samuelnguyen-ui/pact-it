@@ -230,7 +230,8 @@
     .support-row,
     .roles-row,
     .systems-row,
-    .google-row {
+    .google-row,
+    .roadmap-row {
       display: grid;
       grid-template-columns: 126px minmax(0, 1fr);
       gap: 12px;
@@ -242,6 +243,7 @@
     .roles-row .lane-title { min-height: 170px; }
     .systems-row .lane-title { min-height: 92px; }
     .google-row .lane-title { min-height: 152px; }
+    .roadmap-row .lane-title { min-height: 164px; }
 
     .workflows {
       position: relative;
@@ -371,7 +373,8 @@
     .support-wrap,
     .roles-wrap,
     .systems-wrap,
-    .google-wrap {
+    .google-wrap,
+    .roadmap-wrap {
       border: 1px solid var(--line);
       border-radius: 7px;
       background: rgba(247, 251, 255, .9);
@@ -453,6 +456,81 @@
       font-size: 13px;
       font-weight: 900;
       flex: 0 0 auto;
+    }
+
+    .roadmap-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,251,255,.96));
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .roadmap-card {
+      position: relative;
+      min-height: 138px;
+      border: 1px solid #d5e0ed;
+      border-radius: 7px;
+      background: #fff;
+      padding: 12px 10px 10px;
+      min-width: 0;
+    }
+
+    .roadmap-card::after {
+      content: "";
+      position: absolute;
+      top: 31px;
+      right: -10px;
+      width: 10px;
+      border-top: 2px solid var(--navy);
+      opacity: .75;
+    }
+
+    .roadmap-card:last-child::after {
+      display: none;
+    }
+
+    .phase-badge {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--phase);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    .roadmap-card b {
+      display: block;
+      color: var(--navy);
+      font-size: 11.5px;
+      line-height: 1.16;
+      margin-bottom: 6px;
+    }
+
+    .roadmap-card p {
+      margin: 0 0 7px;
+      color: #1d294d;
+      font-size: 10px;
+      line-height: 1.24;
+    }
+
+    .roadmap-card ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    .roadmap-card li {
+      margin-bottom: 4px;
+      color: #1d294d;
+      font-size: 9.6px;
+      line-height: 1.2;
     }
 
     .support-card,
@@ -1008,7 +1086,8 @@
       .support-row,
       .roles-row,
       .systems-row,
-      .google-row {
+      .google-row,
+      .roadmap-row {
         grid-template-columns: 1fr;
       }
 
@@ -1030,8 +1109,13 @@
       .support-grid,
       .roles-grid,
       .systems-grid,
-      .google-grid {
+      .google-grid,
+      .roadmap-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .roadmap-card::after {
+        display: none;
       }
 
       .workflow:not(:last-child)::before,
@@ -1070,6 +1154,7 @@
       .roles-grid,
       .systems-grid,
       .google-grid,
+      .roadmap-grid,
       .io-grid,
       .relation-grid {
         grid-template-columns: 1fr;
@@ -1142,6 +1227,13 @@
             <div class="lane-title" id="googleLane">Google Sheet<br>Interim<br>Mode</div>
             <div class="google-wrap">
               <div class="google-grid" id="googleGrid"></div>
+            </div>
+          </section>
+
+          <section class="roadmap-row" aria-label="Implementation roadmap">
+            <div class="lane-title" id="roadmapLane">Implementation<br>Roadmap</div>
+            <div class="roadmap-wrap">
+              <div class="roadmap-grid" id="roadmapGrid"></div>
             </div>
           </section>
         </div>
@@ -1233,7 +1325,8 @@
           support: "Supporting<br>Flows<br>(Runs Across)",
           roles: "Key Roles<br>(RACI)",
           systems: "Systems &<br>Integrations",
-          google: "Google Sheet<br>Interim<br>Mode"
+          google: "Google Sheet<br>Interim<br>Mode",
+          roadmap: "Implementation<br>Roadmap"
         },
         detail: {
           click: "Click for detail",
@@ -1389,6 +1482,50 @@
             items: ["Use Sheet columns as future ITSM/CMDB field design.", "Pilot for 4-8 weeks, then migrate clean records to ServiceDesk Plus.", "Keep Sheet as import template and exception tracker during rollout."]
           }
         ],
+        roadmap: [
+          {
+            color: "#0f3d91",
+            phase: "1",
+            title: "Assess & Align",
+            timing: "Week 1-2",
+            items: ["Map current requests, assets, approvals, tools.", "Confirm RACI, priority, SLA, and escalation rules.", "Define first pilot use case."]
+          },
+          {
+            color: "#007263",
+            phase: "2",
+            title: "Google Sheet MVP",
+            timing: "Week 2-4",
+            items: ["Build Sheet tabs, forms, dropdowns, protected fields.", "Create Ticket ID / Asset ID rules.", "Start weekly data quality review."]
+          },
+          {
+            color: "#5b7f42",
+            phase: "3",
+            title: "Pilot Operations",
+            timing: "Week 4-8",
+            items: ["Pilot onboarding, device request, and offboarding.", "Track SLA, pending approval, data gaps.", "Refine forms, ownership, and checklist."]
+          },
+          {
+            color: "#c68105",
+            phase: "4",
+            title: "Platform Build",
+            timing: "Week 6-12",
+            items: ["Configure ITSM categories, workflow, SLA, approval.", "Build CMDB fields from Sheet model.", "Prepare MDM, HR, monitoring integrations."]
+          },
+          {
+            color: "#cf5d10",
+            phase: "5",
+            title: "Migrate & Validate",
+            timing: "Week 10-14",
+            items: ["Clean Sheet data and migrate core records.", "Run parallel validation with ITSM/CMDB.", "Confirm reports, audit trail, and owner handoff."]
+          },
+          {
+            color: "#51449a",
+            phase: "6",
+            title: "Rollout & Improve",
+            timing: "Week 14+",
+            items: ["Roll out by office or workflow group.", "Publish knowledge base and training.", "Monthly KPI review and automation backlog."]
+          }
+        ],
         outcomesTitle: "Outcomes We Deliver",
         outcomes: [
           ["↻", "Better Experience", "Faster resolution, self-service, transparency"],
@@ -1492,7 +1629,8 @@
           support: "Luồng<br>Hỗ Trợ<br>(Chạy Xuyên Suốt)",
           roles: "Vai Trò<br>Chính (RACI)",
           systems: "Hệ Thống &<br>Tích Hợp",
-          google: "Google Sheet<br>Giải Pháp<br>Tạm Thời"
+          google: "Google Sheet<br>Giải Pháp<br>Tạm Thời",
+          roadmap: "Lộ Trình<br>Triển Khai<br>Đề Xuất"
         },
         detail: {
           click: "Xem chi tiết",
@@ -1648,6 +1786,50 @@
             items: ["Dùng cột trong Sheet làm field design cho ITSM/CMDB.", "Pilot 4-8 tuần, sau đó migrate record sạch sang ServiceDesk Plus.", "Giữ Sheet làm import template và exception tracker trong giai đoạn rollout."]
           }
         ],
+        roadmap: [
+          {
+            color: "#0f3d91",
+            phase: "1",
+            title: "Assess & Align",
+            timing: "Tuần 1-2",
+            items: ["Rà request, asset, approval, tool hiện tại.", "Chốt RACI, priority, SLA và escalation rule.", "Chọn use case pilot đầu tiên."]
+          },
+          {
+            color: "#007263",
+            phase: "2",
+            title: "Google Sheet MVP",
+            timing: "Tuần 2-4",
+            items: ["Dựng Sheet tab, form, dropdown, protected field.", "Tạo rule Ticket ID / Asset ID.", "Bắt đầu weekly data quality review."]
+          },
+          {
+            color: "#5b7f42",
+            phase: "3",
+            title: "Pilot vận hành",
+            timing: "Tuần 4-8",
+            items: ["Pilot onboarding, device request và offboarding.", "Theo dõi SLA, pending approval, data gap.", "Tinh chỉnh form, owner và checklist."]
+          },
+          {
+            color: "#c68105",
+            phase: "4",
+            title: "Build platform",
+            timing: "Tuần 6-12",
+            items: ["Cấu hình ITSM category, workflow, SLA, approval.", "Build CMDB field dựa trên model của Sheet.", "Chuẩn bị tích hợp MDM, HR, monitoring."]
+          },
+          {
+            color: "#cf5d10",
+            phase: "5",
+            title: "Migrate & Validate",
+            timing: "Tuần 10-14",
+            items: ["Làm sạch Sheet data và migrate record lõi.", "Chạy parallel validation với ITSM/CMDB.", "Xác nhận report, audit trail và owner handoff."]
+          },
+          {
+            color: "#51449a",
+            phase: "6",
+            title: "Rollout & Improve",
+            timing: "Tuần 14+",
+            items: ["Rollout theo office hoặc nhóm workflow.", "Publish knowledge base và training.", "Review KPI hằng tháng và automation backlog."]
+          }
+        ],
         outcomesTitle: "Kết Quả Mang Lại",
         outcomes: [
           ["↻", "Trải Nghiệm Tốt Hơn", "Xử lý nhanh hơn, self-service, minh bạch"],
@@ -1779,6 +1961,7 @@
       $("rolesLane").innerHTML = t.lanes.roles;
       $("systemsLane").innerHTML = t.lanes.systems;
       $("googleLane").innerHTML = t.lanes.google;
+      $("roadmapLane").innerHTML = t.lanes.roadmap;
       $("supportGrid").innerHTML = t.supportFlows.map((item) => `
         <div class="support-card"><div class="icon">${item[0]}</div><div><b>${item[1]}</b><p>${item[2]}</p></div></div>
       `).join("");
@@ -1795,6 +1978,14 @@
         <article class="google-card ${item.type === "primary" ? "primary" : ""}">
           <b><span class="sheet-chip">G</span>${item.title}</b>
           ${item.body ? `<p>${item.body}</p>` : `<ul>${item.items.map((entry) => `<li>${entry}</li>`).join("")}</ul>`}
+        </article>
+      `).join("");
+      $("roadmapGrid").innerHTML = t.roadmap.map((item) => `
+        <article class="roadmap-card" style="--phase:${item.color}">
+          <span class="phase-badge">${item.phase}</span>
+          <b>${item.title}</b>
+          <p>${item.timing}</p>
+          <ul>${item.items.map((entry) => `<li>${entry}</li>`).join("")}</ul>
         </article>
       `).join("");
       $("outcomesPanel").innerHTML = `<h3>${t.outcomesTitle}</h3>` + t.outcomes.map((item) => `
