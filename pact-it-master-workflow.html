@@ -1,0 +1,1889 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACT IT - Master Workflow Diagram</title>
+  <style>
+    :root {
+      --navy: #051f63;
+      --blue: #0b46a0;
+      --cyan: #006c93;
+      --teal: #007263;
+      --green: #5b7f42;
+      --amber: #c68105;
+      --orange: #cf5d10;
+      --violet: #51449a;
+      --plum: #372863;
+      --ink: #071338;
+      --muted: #526078;
+      --line: #cbd7e7;
+      --soft: #f7fbff;
+      --paper: #ffffff;
+      --shadow: 0 18px 48px rgba(8, 25, 64, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: #e8edf5;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e8edf5;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1768px, 100vw);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 70% 28%, rgba(245, 120, 21, .07), transparent 28%),
+        linear-gradient(180deg, #fff 0%, #fbfdff 100%);
+    }
+
+    .poster {
+      position: relative;
+      min-height: 984px;
+      overflow: hidden;
+    }
+
+    .topbar {
+      min-height: 78px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(30px, 2.6vw, 44px);
+      line-height: .98;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin-top: 9px;
+      color: #263454;
+      font-size: clamp(16px, 1.35vw, 25px);
+      line-height: 1.15;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-top: 5px;
+      color: #11172c;
+      white-space: nowrap;
+    }
+
+    .brand strong {
+      color: #ff6719;
+      font-size: clamp(34px, 3vw, 52px);
+      line-height: .9;
+      font-weight: 900;
+    }
+
+    .brand .rule {
+      width: 1px;
+      height: 42px;
+      background: #737b8f;
+    }
+
+    .brand span {
+      font-size: 13px;
+      line-height: 1.28;
+      font-weight: 700;
+    }
+
+    .brand-stack {
+      display: grid;
+      justify-items: end;
+      gap: 10px;
+    }
+
+    .language-switcher {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 8px 20px rgba(8, 25, 64, .08);
+    }
+
+    .lang-btn {
+      min-width: 44px;
+      height: 28px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .lang-btn.is-active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: 148px repeat(5, minmax(0, 1fr));
+      min-height: 86px;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .82);
+      overflow: hidden;
+    }
+
+    .lane-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #02184d, #05266c);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.28;
+      text-transform: uppercase;
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-left: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid currentColor;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .principle b,
+    .workflow h3,
+    .side h3,
+    .support-card b,
+    .role-card b,
+    .system-card b {
+      color: var(--navy);
+    }
+
+    .principle b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .principle span {
+      display: block;
+      color: #142046;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 218px;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .left-stack {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .master-row,
+    .support-row,
+    .roles-row,
+    .systems-row {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .master-row .lane-title { min-height: 288px; }
+    .support-row .lane-title { min-height: 112px; }
+    .roles-row .lane-title { min-height: 170px; }
+    .systems-row .lane-title { min-height: 92px; }
+
+    .workflows {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(9, minmax(112px, 1fr));
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .workflow {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 288px;
+      padding: 14px 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .9);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .workflow:hover,
+    .workflow.is-active {
+      transform: translateY(-2px);
+      border-color: var(--tone);
+      box-shadow: 0 12px 26px rgba(11, 47, 112, .13);
+    }
+
+    .workflow:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 105px;
+      right: -12px;
+      width: 14px;
+      height: 2px;
+      background: var(--navy);
+    }
+
+    .workflow:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      z-index: 4;
+      top: 99px;
+      right: -17px;
+      border-left: 9px solid var(--navy);
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+    }
+
+    .badge {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--tone);
+      font-weight: 900;
+      font-size: 14px;
+      flex: 0 0 auto;
+    }
+
+    .workflow-head {
+      display: grid;
+      grid-template-columns: 27px 1fr;
+      gap: 7px;
+      align-items: start;
+      min-height: 46px;
+      min-width: 0;
+    }
+
+    .workflow h3 {
+      margin: 2px 0 0;
+      font-size: 10.7px;
+      line-height: 1.12;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .workflow .big-icon {
+      align-self: center;
+      width: 46px;
+      height: 46px;
+      margin: 8px auto 9px;
+      border-color: var(--tone);
+      color: var(--tone);
+      border-radius: 5px;
+      font-size: 26px;
+    }
+
+    .workflow ul,
+    .side ul,
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .workflow ul {
+      padding-left: 14px;
+    }
+
+    .workflow li {
+      margin: 0 0 5px;
+      color: #111b3d;
+      font-size: 10.2px;
+      line-height: 1.18;
+      overflow-wrap: anywhere;
+    }
+
+    .workflow li:nth-child(n+5) {
+      display: none;
+    }
+
+    .hint {
+      margin-top: auto;
+      padding-top: 7px;
+      color: var(--tone);
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .support-wrap,
+    .roles-wrap,
+    .systems-wrap {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(247, 251, 255, .9);
+      padding: 13px;
+    }
+
+    .support-wrap {
+      position: relative;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .support-card,
+    .role-card,
+    .system-card {
+      border: 1px solid #d5e0ed;
+      border-radius: 7px;
+      background: #fff;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .support-card {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 9px;
+      align-items: center;
+      min-height: 72px;
+    }
+
+    .support-card p,
+    .role-card p,
+    .system-card p {
+      margin: 4px 0 0;
+      color: #1d294d;
+      font-size: 10.5px;
+      line-height: 1.22;
+      overflow-wrap: anywhere;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+
+    .role-card {
+      min-height: 138px;
+      border-radius: 0;
+      border-right: 0;
+      text-align: center;
+      padding: 10px 7px;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      appearance: none;
+      transition: background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .role-card:hover,
+    .role-card.is-active {
+      background: color-mix(in srgb, var(--role) 10%, #fff);
+      border-color: var(--role);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--role) 40%, transparent);
+    }
+
+    .role-card:first-child {
+      border-radius: 7px 0 0 7px;
+    }
+
+    .role-card:last-child {
+      border-right: 1px solid #d5e0ed;
+      border-radius: 0 7px 7px 0;
+    }
+
+    .role-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--role);
+      border-radius: 8px;
+      color: var(--role);
+      background: color-mix(in srgb, var(--role) 8%, #fff);
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .raci-dot {
+      width: 26px;
+      height: 26px;
+      margin: 16px auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--role);
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .role-card b {
+      display: block;
+      min-height: 26px;
+      font-size: 10px;
+      line-height: 1.18;
+    }
+
+    .role-card p {
+      font-size: 9.2px;
+    }
+
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .system-card {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      gap: 9px;
+      min-height: 60px;
+      border-radius: 0;
+      border-right: 0;
+      padding: 9px 8px;
+    }
+
+    .system-card:first-child {
+      border-radius: 7px 0 0 7px;
+    }
+
+    .system-card:last-child {
+      border-right: 1px solid #d5e0ed;
+      border-radius: 0 7px 7px 0;
+    }
+
+    .system-card b {
+      display: block;
+      font-size: 9.8px;
+      line-height: 1.16;
+    }
+
+    .system-card p {
+      font-size: 8.8px;
+      line-height: 1.18;
+    }
+
+    .logo-mark {
+      width: 29px;
+      height: 29px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      border: 2px solid currentColor;
+      color: var(--mark);
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    .side {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .side-panel {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .94);
+      overflow: hidden;
+    }
+
+    .side h3 {
+      margin: 0;
+      padding: 9px 10px;
+      color: #fff;
+      background: var(--navy);
+      font-size: 14px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .outcome,
+    .raci-line {
+      display: grid;
+      grid-template-columns: 43px 1fr;
+      gap: 7px;
+      padding: 10px 9px;
+      border-top: 1px solid #e3e9f2;
+      align-items: center;
+    }
+
+    .outcome:first-of-type,
+    .raci-line:first-of-type {
+      border-top: 0;
+    }
+
+    .outcome b,
+    .raci-line b {
+      display: block;
+      color: var(--navy);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .outcome span,
+    .raci-line span {
+      display: block;
+      color: #1d294d;
+      font-size: 10px;
+      line-height: 1.24;
+    }
+
+    .side li {
+      margin: 0 0 8px;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .side-list {
+      padding: 12px 12px 8px;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: #101d45;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .detail-shell {
+      position: fixed;
+      inset: auto 18px 18px 18px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) minmax(560px, 1fr);
+      gap: 12px;
+      max-height: min(58vh, 560px);
+      padding: 12px;
+      border: 1px solid rgba(5, 31, 99, .22);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .98);
+      box-shadow: var(--shadow);
+      transform: translateY(calc(100% + 40px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .detail-shell.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .role-shell {
+      position: fixed;
+      inset: auto 22px 22px 22px;
+      z-index: 22;
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) repeat(4, minmax(180px, 1fr));
+      gap: 10px;
+      max-height: min(48vh, 460px);
+      padding: 14px;
+      border: 1px solid rgba(5, 31, 99, .22);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .98);
+      box-shadow: var(--shadow);
+      transform: translateY(calc(100% + 40px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .role-shell.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .role-overview,
+    .role-detail-box {
+      border: 1px solid #d7e0ec;
+      border-radius: 8px;
+      background: #fbfdff;
+      padding: 12px;
+      min-width: 0;
+      overflow: auto;
+    }
+
+    .role-overview {
+      background: #fff;
+    }
+
+    .role-detail-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .role-detail-kicker {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .role-detail-title {
+      margin-top: 3px;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 900;
+    }
+
+    .role-detail-summary {
+      margin: 0;
+      color: #182345;
+      font-size: 12px;
+      line-height: 1.34;
+    }
+
+    .role-detail-box b {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .role-detail-box ul {
+      margin: 0;
+      padding-left: 17px;
+    }
+
+    .role-detail-box li {
+      margin-bottom: 7px;
+      color: #182345;
+      font-size: 11px;
+      line-height: 1.28;
+    }
+
+    .detail-main,
+    .detail-map {
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .detail-kicker {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .detail-title {
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #c8d3e3;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .detail-summary {
+      color: #182345;
+      font-size: 12px;
+      line-height: 1.32;
+      margin: 0 0 10px;
+    }
+
+    .io-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .io-box {
+      border: 1px solid #d7e0ec;
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: #f9fbfe;
+    }
+
+    .io-box b {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+
+    .io-box li {
+      margin-bottom: 4px;
+      font-size: 11px;
+      line-height: 1.28;
+    }
+
+    .stage-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 9px;
+      border: 1px solid #d7e0ec;
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+    }
+
+    .stage-num {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--active-tone);
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .stage b {
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .stage p {
+      margin: 3px 0 0;
+      color: #293553;
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .detail-map {
+      border: 1px solid #d7e0ec;
+      border-radius: 10px;
+      background:
+        linear-gradient(90deg, rgba(203, 215, 231, .26) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(203, 215, 231, .26) 1px, transparent 1px),
+        #fbfdff;
+      background-size: 34px 34px;
+      padding: 10px;
+    }
+
+    .map-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .map-title span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .process-map {
+      width: 100%;
+      min-width: 720px;
+      height: 230px;
+      display: block;
+    }
+
+    .relation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .relation-card {
+      border: 1px solid #d7e0ec;
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: rgba(255,255,255,.86);
+      font-size: 10.5px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .relation-card b {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      color: #24304f;
+      font-size: 11px;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 7px;
+      border: 1px solid #d7e0ec;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--chip);
+    }
+
+    @media (max-width: 1180px) {
+      .page {
+        width: 100%;
+        padding: 12px;
+      }
+
+      .topbar,
+      .content,
+      .master-row,
+      .support-row,
+      .roles-row,
+      .systems-row {
+        grid-template-columns: 1fr;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .principle {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .lane-title {
+        min-height: auto !important;
+        justify-content: flex-start;
+      }
+
+      .workflows,
+      .support-grid,
+      .roles-grid,
+      .systems-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workflow:not(:last-child)::before,
+      .workflow:not(:last-child)::after {
+        display: none;
+      }
+
+      .side {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-shell {
+        inset: auto 10px 10px 10px;
+        grid-template-columns: 1fr;
+        max-height: 82vh;
+      }
+
+      .role-shell {
+        inset: auto 10px 10px 10px;
+        grid-template-columns: 1fr;
+        max-height: 82vh;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .brand {
+        justify-content: flex-start;
+      }
+
+      .brand-stack {
+        justify-items: start;
+      }
+
+      .workflows,
+      .support-grid,
+      .roles-grid,
+      .systems-grid,
+      .io-grid,
+      .relation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .system-card,
+      .role-card {
+        border-radius: 7px;
+        border-right: 1px solid #d5e0ed;
+      }
+
+      .note {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="poster">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">PACT IT - MASTER WORKFLOW DIAGRAM</h1>
+          <div class="subtitle" id="pageSubtitle">Unified ITSM &amp; Asset Management Lifecycle - One Portal. One Workflow. One Source of Truth.</div>
+        </div>
+        <div class="brand-stack">
+          <div class="brand" aria-label="PACT Prime Axial Core Technology">
+            <strong>PACT</strong>
+            <div class="rule"></div>
+            <span>Prime Axial<br>Core Technology</span>
+          </div>
+          <div class="language-switcher" role="group" aria-label="Language switcher">
+            <button class="lang-btn" type="button" data-lang="en" lang="en">EN</button>
+            <button class="lang-btn" type="button" data-lang="vi" lang="vi">VI</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="principles" id="principles" aria-label="Our principles"></section>
+
+      <section class="content">
+        <div class="left-stack">
+          <section class="master-row" aria-label="Master lifecycle">
+            <div class="lane-title" id="masterLane">Master<br>Lifecycle<br>(End-to-End)</div>
+            <div class="workflows" id="workflowGrid"></div>
+          </section>
+
+          <section class="support-row" aria-label="Supporting flows">
+            <div class="lane-title" id="supportLane">Supporting<br>Flows<br>(Runs Across)</div>
+            <div class="support-wrap">
+              <div class="support-grid" id="supportGrid"></div>
+            </div>
+          </section>
+
+          <section class="roles-row" aria-label="Key roles">
+            <div class="lane-title" id="rolesLane">Key Roles<br>(RACI)</div>
+            <div class="roles-wrap">
+              <div class="roles-grid" id="rolesGrid"></div>
+            </div>
+          </section>
+
+          <section class="systems-row" aria-label="Systems and integrations">
+            <div class="lane-title" id="systemsLane">Systems &amp;<br>Integrations</div>
+            <div class="systems-wrap">
+              <div class="systems-grid" id="systemsGrid"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side" aria-label="Outcomes and KPI">
+          <section class="side-panel" id="outcomesPanel"></section>
+
+          <section class="side-panel" id="kpiPanel"></section>
+
+          <section class="side-panel" id="raciPanel"></section>
+        </aside>
+      </section>
+
+      <div class="note" id="note"></div>
+    </div>
+  </main>
+
+  <aside class="detail-shell" id="detailShell" aria-live="polite" aria-label="Workflow detail">
+    <section class="detail-main">
+      <div class="detail-top">
+        <div>
+          <div class="detail-kicker" id="detailKicker"></div>
+          <div class="detail-title" id="detailTitle"></div>
+        </div>
+        <button class="close-btn" type="button" id="closeDetail" aria-label="Close detail">x</button>
+      </div>
+      <p class="detail-summary" id="detailSummary"></p>
+      <div class="io-grid">
+        <div class="io-box">
+          <b id="inputLabel">Input</b>
+          <ul class="detail-list" id="detailInputs"></ul>
+        </div>
+        <div class="io-box">
+          <b id="outputLabel">Output</b>
+          <ul class="detail-list" id="detailOutputs"></ul>
+        </div>
+      </div>
+      <div class="stage-list" id="stageList"></div>
+    </section>
+
+    <section class="detail-map">
+      <div class="map-title">
+        <div id="mapTitle">Process / Stage Visualization</div>
+        <span id="mapSubtitle">Stage noi bo va lien ket input-output giua cac workflow</span>
+      </div>
+      <svg class="process-map" id="processMap" viewBox="0 0 900 250" role="img" aria-label="Process visualization"></svg>
+      <div class="relation-grid" id="relationGrid"></div>
+      <div class="legend-strip" id="legendStrip"></div>
+    </section>
+  </aside>
+
+  <aside class="role-shell" id="roleShell" aria-live="polite" aria-label="Role detail">
+    <section class="role-overview">
+      <div class="role-detail-top">
+        <div>
+          <div class="role-detail-kicker" id="roleKicker"></div>
+          <div class="role-detail-title" id="roleTitle"></div>
+        </div>
+        <button class="close-btn" type="button" id="closeRoleDetail" aria-label="Close role detail">x</button>
+      </div>
+      <p class="role-detail-summary" id="roleSummary"></p>
+    </section>
+    <section class="role-detail-box">
+      <b id="roleResponsibilitiesLabel"></b>
+      <ul id="roleResponsibilities"></ul>
+    </section>
+    <section class="role-detail-box">
+      <b id="roleAccountabilityLabel"></b>
+      <ul id="roleAccountability"></ul>
+    </section>
+    <section class="role-detail-box">
+      <b id="roleHandoffsLabel"></b>
+      <ul id="roleHandoffs"></ul>
+    </section>
+    <section class="role-detail-box">
+      <b id="roleWorkflowsLabel"></b>
+      <ul id="roleWorkflows"></ul>
+    </section>
+  </aside>
+
+  <script>
+    const I18N = {
+      en: {
+        title: "PACT IT - MASTER WORKFLOW DIAGRAM",
+        subtitle: "Unified ITSM & Asset Management Lifecycle - One Portal. One Workflow. One Source of Truth.",
+        lanes: {
+          principles: "Our<br>Principles",
+          master: "Master<br>Lifecycle<br>(End-to-End)",
+          support: "Supporting<br>Flows<br>(Runs Across)",
+          roles: "Key Roles<br>(RACI)",
+          systems: "Systems &<br>Integrations"
+        },
+        detail: {
+          click: "Click for detail",
+          close: "Close detail",
+          workflow: "Workflow",
+          input: "Input",
+          output: "Output",
+          mapTitle: "Process / Stage Visualization",
+          mapSubtitle: "Internal stages and input-output relationships across workflows",
+          stage: "stage",
+          from: "From W",
+          to: "To W",
+          business: "Business",
+          lifecycle: "Lifecycle",
+          closed: "Closed",
+          mapCaption: "Input -> internal stages -> output, with supporting flows crossing all stages.",
+          inputRelation: "Input relation",
+          workflowOutput: "Workflow output",
+          nextHandoff: "Next handoff",
+          start: "Starts from business, HR, user, or monitoring trigger",
+          end: "End-state feeds audit, compliance, and lifecycle reporting",
+          receives: "receives",
+          legend: ["Input from previous workflow", "Selected workflow stage", "Output to next workflow", "Supporting flow across stages"]
+        },
+        roleDetail: {
+          title: "Role detail",
+          close: "Close role detail",
+          responsibilities: "What this role does",
+          accountability: "Responsible for / accountable for",
+          handoffs: "Key handoffs",
+          workflows: "Main workflow touchpoints"
+        },
+        principles: [
+          ["✓", "One Source of Truth", "All data in CMDB<br>Single version of truth"],
+          ["♙", "User & Business Centric", "Simple, fast, and reliable experience"],
+          ["↻", "Lifecycle Driven", "End-to-end control from request to return"],
+          ["▣", "Security First", "Least privilege, zero trust, compliance by design"],
+          ["↗", "Automated & Measurable", "Automation, integration, and data-driven decisions"]
+        ],
+        supportFlows: [
+          ["✓", "Security & Compliance", "Zero Trust Access, MFA, Encryption, Policy Enforcement, Audit & Log"],
+          ["♧", "Communication", "Notifications, Reminders, Escalations, Announcements"],
+          ["▤", "Knowledge Management", "Solutions, FAQs, Known Errors, Best Practices"],
+          ["↗", "Reporting & Analytics", "SLA, KPI, Trends, Capacity, Cost, Compliance"],
+          ["⚙", "Automation & Integration", "APIs, Webhooks, Orchestration, Auto Task & Ticket Creation"]
+        ],
+        roles: [
+          ["#0f3d91", "▤", "User", "R", "Raise request, provide information, acknowledge"],
+          ["#4b54a2", "✓", "Manager", "A", "Approve request, validate business need"],
+          ["#006c93", "☏", "IT Service Desk (L1)", "R", "Triage, initial support, assign, communicate"],
+          ["#007263", "▣", "Local IT (L1/L2)", "R", "Resolve issues, manage assets locally"],
+          ["#5b7f42", "♧", "PACT IT Core (L2/L3)", "A", "Govern, escalate, complex support, standards"],
+          ["#cf5d10", "⬟", "Infra / Security", "C", "Infrastructure, security, access governance"],
+          ["#d06b1d", "PO", "Procurement", "R", "Vendor, PO, contracts, delivery, cost control"],
+          ["#51449a", "$", "Finance", "A", "Budget, approval, payment, cost tracking"],
+          ["#372863", "HR", "HR", "C", "Onboarding, offboarding, employee data"]
+        ],
+        roleDetails: [
+          {
+            summary: "Requester and recipient of IT services. The user gives the context IT needs and validates that the delivered service works.",
+            responsibilities: ["Raise request or incident through the approved channel.", "Provide complete information, attachments, location, device, and business context.", "Respond to clarification requests and validate the final outcome."],
+            accountability: ["Accuracy of request information.", "Timely confirmation or rejection of the delivered result.", "Following security and acceptable-use policies."],
+            handoffs: ["Submits ticket to IT Service Desk.", "Confirms resolution back to Service Desk or Local IT.", "Returns assigned assets during offboarding."],
+            workflows: ["Trigger / Request", "Service Management", "Return & Decommission"]
+          },
+          {
+            summary: "Business approver who confirms whether the request is justified and aligned with role, budget, and priority.",
+            responsibilities: ["Approve or reject requests based on business need.", "Confirm priority, cost center, and manager ownership.", "Escalate urgent business impact when needed."],
+            accountability: ["Business justification and approval decision.", "Budget or policy exception when manager approval is required.", "Timely approval to avoid SLA delay."],
+            handoffs: ["Receives approval task from ITSM.", "Hands approved scope to IT Service Desk / PACT IT Core.", "Consults Finance or HR when budget or employee status is unclear."],
+            workflows: ["Approval & Validation", "Asset Check / Procurement", "Allocation & Access"]
+          },
+          {
+            summary: "Front line ITSM owner. The Service Desk triages, communicates, assigns, and keeps the ticket lifecycle moving.",
+            responsibilities: ["Classify tickets, set priority, verify required information.", "Provide L1 support and route to Local IT, PACT IT Core, Infra/Security, or Procurement.", "Maintain ticket communication, SLA tracking, and closure quality."],
+            accountability: ["Correct categorization, assignment, and user communication.", "SLA first response and ticket hygiene.", "Knowledge capture for repeated issues."],
+            handoffs: ["Receives requests from users, HR triggers, and monitoring alerts.", "Escalates unresolved issues to L2/L3 owners.", "Returns resolution summary to requester."],
+            workflows: ["Trigger / Request", "Approval & Validation", "Service Management", "Maintenance / Replacement"]
+          },
+          {
+            summary: "Local office IT owner for hands-on support, device handling, and local asset operations.",
+            responsibilities: ["Resolve local L1/L2 issues and support end-user devices.", "Prepare, hand over, collect, and verify physical assets locally.", "Escalate corporate system, security, or cross-office issues to PACT IT Core."],
+            accountability: ["Local resolution quality and accurate local asset status.", "Physical custody of devices during allocation, repair, and return.", "Following PACT standards without unauthorized core-system changes."],
+            handoffs: ["Receives assigned tasks from Service Desk.", "Hands complex issues to PACT IT Core or Infra/Security.", "Updates CMDB status after local action."],
+            workflows: ["Allocation & Access", "Service Management", "Maintenance / Replacement", "Return & Decommission"]
+          },
+          {
+            summary: "Central control tower for IT standards, governance, complex support, CMDB quality, and lifecycle ownership.",
+            responsibilities: ["Own ITSM workflow design, standards, SLA model, and process governance.", "Handle L2/L3 escalations and coordinate cross-team resolution.", "Maintain CMDB, reporting, automation, and lifecycle policy."],
+            accountability: ["End-to-end process quality and continuous improvement.", "Correct standards for assets, access, service management, and security controls.", "Management visibility through KPI and reporting."],
+            handoffs: ["Receives escalations from Service Desk and Local IT.", "Consults Infra/Security, Procurement, Finance, HR, and vendors.", "Feeds improvements back into workflow rules and knowledge base."],
+            workflows: ["All workflows", "Reporting & Analytics", "Automation & Integration"]
+          },
+          {
+            summary: "Specialist role for infrastructure, identity, endpoint security, monitoring, and compliance controls.",
+            responsibilities: ["Validate and implement security, access, endpoint, and infrastructure controls.", "Investigate monitoring/security alerts and support incident response.", "Define baselines for MDM, patching, least privilege, and audit evidence."],
+            accountability: ["Security and compliance posture for devices, access, and infrastructure.", "Accuracy of security remediation and access governance.", "Audit-ready evidence and policy enforcement."],
+            handoffs: ["Receives security or infrastructure escalations from Service Desk / PACT IT Core.", "Hands remediation tasks back to Local IT or user owner.", "Consults Compliance/Legal when evidence or regulatory control is needed."],
+            workflows: ["Allocation & Access", "Usage & Monitoring", "Service Management", "Maintenance / Replacement"]
+          },
+          {
+            summary: "Owner of purchase execution, vendor coordination, PO tracking, delivery, and commercial asset data.",
+            responsibilities: ["Source quotes, coordinate vendor order, and track PO/delivery.", "Ensure purchased items match approved standards and budget.", "Provide commercial data for CMDB registration."],
+            accountability: ["Procurement execution and vendor follow-up.", "PO, quote, delivery, warranty, and contract information accuracy.", "Cost and delivery visibility for request owners."],
+            handoffs: ["Receives approved procurement task from ITSM.", "Hands received asset/license data to CMDB registration.", "Coordinates Finance for budget/payment and vendor for delivery."],
+            workflows: ["Asset Check / Procurement", "Asset Registration (CMDB)", "Maintenance / Replacement"]
+          },
+          {
+            summary: "Financial approver and cost-control partner for budget, PO, payment, and cost allocation.",
+            responsibilities: ["Validate budget availability and payment requirements.", "Approve financial exceptions or high-value purchases.", "Track cost center, payment status, and asset/license spend."],
+            accountability: ["Budget approval and financial control.", "Payment readiness and cost tracking accuracy.", "Spend visibility for asset and license lifecycle."],
+            handoffs: ["Receives budget or PO information from Procurement / PACT IT Core.", "Hands payment confirmation or budget decision back to Procurement.", "Provides cost data for reporting and optimization."],
+            workflows: ["Approval & Validation", "Asset Check / Procurement", "Reporting & Analytics"]
+          },
+          {
+            summary: "Source of employee lifecycle triggers and employee master data for onboarding, changes, and offboarding.",
+            responsibilities: ["Provide new joiner, mover, leaver, and employee profile data.", "Trigger onboarding/offboarding tasks on time.", "Confirm employment status, department, manager, and effective dates."],
+            accountability: ["Accuracy and timeliness of employee lifecycle data.", "Correct offboarding trigger to protect access and asset return.", "Coordination with manager for role and start/end date."],
+            handoffs: ["Sends HR lifecycle trigger into ITSM.", "Consults Manager and Service Desk on employee data gaps.", "Receives confirmation when onboarding/offboarding IT tasks are complete."],
+            workflows: ["Trigger / Request", "Allocation & Access", "Return & Decommission"]
+          }
+        ],
+        systems: [
+          ["#007263", "M", "ManageEngine ServiceDesk Plus", "ITSM, CMDB, Asset, Workflow, Reports"],
+          ["#006c93", "D", "MDM", "Mosyle / Intune Device Management"],
+          ["#4285f4", "G", "Google Workspace", "Identity, Email, Collaboration"],
+          ["#df1111", "Z", "Zabbix", "Infrastructure Monitoring"],
+          ["#264b9b", "W", "Wazuh", "Security Monitoring & Threat Detection"],
+          ["#51449a", "H", "HR System", "Employee Data, Lifecycle Trigger"],
+          ["#c68105", "$", "Finance / ERP", "Budget, PO, Payments"],
+          ["#0f3d91", "V", "Vendor Portal", "Quotes, PO Tracking, Delivery"]
+        ],
+        outcomesTitle: "Outcomes We Deliver",
+        outcomes: [
+          ["↻", "Better Experience", "Faster resolution, self-service, transparency"],
+          ["✓", "Stronger Security", "Least privilege, compliance, full audit trail"],
+          ["▤", "Higher Productivity", "Reliable systems, less downtime"],
+          ["$", "Cost Optimization", "Right assets, right usage, license compliance"],
+          ["↗", "Data-Driven Decisions", "Real-time visibility, actionable insights"]
+        ],
+        kpiTitle: "Key KPI Examples",
+        kpis: ["SLA Compliance >= 95%", "First Response Time (P1) <= 1 hour", "MTTR (P1) <= 4 hours", "Asset Inventory Accuracy >= 98%", "Device Compliance >= 95%", "License Compliance = 100%", "Asset Allocation Time <= 1 business day"],
+        raciTitle: "RACI Legend",
+        raci: [
+          ["#0f3d91", "R", "Responsible", "Does the work"],
+          ["#007263", "A", "Accountable", "Owns the outcome"],
+          ["#c68105", "C", "Consulted", "Provides input"],
+          ["#51449a", "I", "Informed", "Kept informed"]
+        ],
+        note: "<b>Note:</b> Workflow is configurable in ManageEngine ServiceDesk Plus and can be automated using Workflows, Business Rules, SLAs, and Integrations.",
+        version: "Version 1.0 | May 2026",
+        workflows: [
+          {
+            id: "trigger", number: 1, tone: "#0f3d91", icon: "▤", title: "Trigger / Request", compact: "Trigger / Request",
+            bullets: ["New Joiner", "Device Request", "Access Request", "Incident / Issue", "Change Request", "Offboarding"],
+            summary: "The workflow starts from a business need, HR event, monitoring alert, or user request. Everything is captured through the ITSM portal to create a ticket with the right context.",
+            inputs: ["Employee event from HR System", "User request through portal / chat / email", "Monitoring alert from Zabbix / Wazuh", "Manager or business owner request"],
+            outputs: ["Ticket with category, requester, and priority", "Initial SLA clock", "Required approval path", "Context for Service Desk triage"],
+            stages: [["Capture request", "Collect requester, location, attachments, and business need."], ["Classify", "Classify as incident, service request, asset, access, change, or offboarding."], ["Check completeness", "Validate mandatory information and request missing details automatically."], ["Route to approval", "Move the ticket to approval when budget, access, or system change is required."]]
+          },
+          {
+            id: "approval", number: 2, tone: "#1e4fb2", icon: "♧", title: "Approval & Validation", compact: "Approval",
+            bullets: ["Manager Approval", "IT Validation", "Policy & Budget Check", "SLA & Priority Set"],
+            summary: "This workflow validates business need, approver, policy, and budget before IT commits to delivery.",
+            inputs: ["Ticket from Trigger / Request", "Manager approval rule", "Policy, budget, and entitlement", "SLA matrix"],
+            outputs: ["Approved / rejected decision", "Formal priority and SLA", "Validated scope", "Procurement or access path"],
+            stages: [["Manager approval", "Manager confirms the business need and priority."], ["IT validation", "Service Desk or PACT IT checks validity and feasibility."], ["Policy and budget check", "Check security policy, license, device standard, and budget."], ["Commit SLA", "Assign SLA, owner, queue, and escalation conditions."]]
+          },
+          {
+            id: "procurement", number: 3, tone: "#006c93", icon: "⌕", title: "Asset Check / Procurement", compact: "Asset Check",
+            bullets: ["Check Inventory", "If Available -> Skip", "If Not Available -> Procurement Workflow", "Vendor & PO"],
+            summary: "Checks inventory and asset eligibility. If no asset is available, procurement tasks are created for vendor, quote, PO, and delivery tracking.",
+            inputs: ["Approved request", "CMDB / inventory data", "Asset standard catalog", "Budget approval"],
+            outputs: ["Reserved asset or procurement task", "PO / vendor order", "Expected delivery date", "Procurement status update"],
+            stages: [["Search inventory", "Check device, license, model, configuration, and availability."], ["Reserve or skip", "Reserve an available asset or create a procurement task."], ["Vendor quotation", "Collect quote and compare with standards and delivery terms."], ["PO and delivery", "Create PO, track delivery, and update ticket timeline."]]
+          },
+          {
+            id: "registration", number: 4, tone: "#007263", icon: "▧", title: "Asset Registration (CMDB)", compact: "CMDB Reg.",
+            bullets: ["Create Asset Record", "Serial, Model, Warranty", "Link to PO / Contract", "Status = Available"],
+            summary: "Every asset receives a CMDB record before allocation. This creates the source of truth for ownership, warranty, cost, compliance, and lifecycle.",
+            inputs: ["Received asset / license", "Vendor invoice, PO, warranty", "Standard asset taxonomy", "Security baseline"],
+            outputs: ["CMDB asset record", "Status = Available", "Linked PO / contract", "Audit-ready asset evidence"],
+            stages: [["Receive and inspect", "Confirm asset or license is received with the correct model and configuration."], ["Create CMDB record", "Record serial, model, warranty, temporary owner, location, and cost center."], ["Link commercial data", "Link PO, contract, vendor, invoice, and warranty."], ["Mark available", "Move status to Available so allocation can use it."]]
+          },
+          {
+            id: "allocation", number: 5, tone: "#5b7f42", icon: "♙", title: "Allocation & Access", compact: "Allocation & Access",
+            bullets: ["Assign Asset to User", "Deploy & Configure", "Create / Update Account", "Grant Access (RBAC)", "Status = In Use"],
+            summary: "Allocates assets, accounts, and access through RBAC, connecting CMDB, MDM, identity, and onboarding.",
+            inputs: ["Available asset in CMDB", "Approved access scope", "Employee profile from HR", "Security baseline and RBAC matrix"],
+            outputs: ["Assigned asset / account", "MDM enrolled device", "Access granted with audit trail", "Status = In Use"],
+            stages: [["Assign owner", "Assign asset or license to user, department, location, and cost center."], ["Deploy configuration", "Enroll MDM, baseline, WiFi, security agent, and productivity apps."], ["Create or update account", "Create identity, groups, mailbox, and collaboration access."], ["Grant RBAC access", "Grant role-based access, log audit trail, and notify user."]]
+          },
+          {
+            id: "usage", number: 6, tone: "#c68105", icon: "▥", title: "Usage & Monitoring", compact: "Monitoring",
+            bullets: ["Device Compliance (MDM)", "Monitoring (Zabbix)", "Security (Wazuh)", "License Compliance", "Updates & Patching"],
+            summary: "Monitors devices, licenses, security, and performance while assets are in use. Outputs become alerts, insights, and compliance evidence.",
+            inputs: ["Asset status = In Use", "MDM telemetry", "Zabbix / Wazuh events", "License and patch policy"],
+            outputs: ["Compliance status", "Monitoring alerts", "Patch and remediation tasks", "Usage and cost insights"],
+            stages: [["Collect telemetry", "Sync MDM, agent, patch, encryption, login, and license usage."], ["Evaluate compliance", "Compare status against security, license, version, and configuration baselines."], ["Generate alert", "Create ticket or task for non-compliance, incident, or threshold breach."], ["Report trend", "Update dashboards for usage, capacity, cost, and risk."]]
+          },
+          {
+            id: "service", number: 7, tone: "#cf5d10", icon: "☏", title: "Service Management (In-Lifecycle)", compact: "Service Mgmt",
+            bullets: ["Incident Management", "Access Management", "Change Management", "Problem Management", "Knowledge Base"],
+            summary: "Handles incidents, requests, access, changes, and problems during the asset lifecycle. Knowledge is updated to improve self-service and first-contact resolution.",
+            inputs: ["Monitoring alerts", "User incidents / requests", "Access change need", "Known error / problem records"],
+            outputs: ["Resolved ticket", "Change record", "Knowledge article", "Problem / RCA action"],
+            stages: [["Triage and assign", "Service Desk assesses impact, category, and queue."], ["Resolve or escalate", "Local IT resolves L1/L2; PACT IT Core, Infra, or Security handles L3 when needed."], ["Validate and close", "Confirm with requester and update root cause, resolution, and SLA."], ["Publish knowledge", "Turn repeated issues into FAQ, known error, runbook, or automation rule."]]
+          },
+          {
+            id: "maintenance", number: 8, tone: "#51449a", icon: "⚒", title: "Maintenance / Replacement", compact: "Maintenance",
+            bullets: ["Issue Diagnosis", "Repair / Maintenance", "Replace if needed", "Update Asset Record", "Lifecycle Tracking"],
+            summary: "Manages maintenance, repair, replacement, and asset status updates. It keeps CMDB accurate and supports repair-or-replace decisions.",
+            inputs: ["Incident / diagnosis result", "Warranty and repair data", "Device health and age", "Replacement policy"],
+            outputs: ["Repaired or replaced asset", "Updated CMDB status", "Warranty / cost record", "Lifecycle decision"],
+            stages: [["Diagnose issue", "Identify hardware, software, configuration, security, or user environment issue."], ["Repair path", "Repair internally or through vendor warranty, recording cost and downtime."], ["Replacement decision", "Decide replacement based on warranty, age, cost, and impact."], ["Update lifecycle", "Update CMDB, assign new asset, reclaim old asset, or move to disposal path."]]
+          },
+          {
+            id: "return", number: 9, tone: "#372863", icon: "□", title: "Return & Decommission", compact: "Return",
+            bullets: ["Offboarding Trigger", "Collect Asset", "Data Wipe & Clean", "Update Status", "Retired / Disposed"],
+            summary: "Closes the lifecycle by collecting assets, revoking access, wiping data, and updating CMDB. This is critical for offboarding, security, and audit.",
+            inputs: ["Offboarding trigger from HR", "Asset assignment list", "Access inventory", "Data retention and disposal policy"],
+            outputs: ["Collected / retired asset", "Access revoked", "Data wipe evidence", "Final CMDB lifecycle status"],
+            stages: [["Trigger offboarding", "HR event or manager request creates collection and access revoke tasks."], ["Collect and verify", "Collect device, license, token, and compare with CMDB assignment."], ["Wipe and revoke", "Wipe data, disable account, revoke group / app access, and record evidence."], ["Retire or recycle", "Move status to Available, Retired, Disposed, or Repair based on condition."]]
+          }
+        ]
+      },
+      vi: {
+        title: "PACT IT - SƠ ĐỒ MASTER WORKFLOW",
+        subtitle: "Vòng đời ITSM & Quản lý tài sản hợp nhất - Một cổng. Một quy trình. Một nguồn dữ liệu chuẩn.",
+        lanes: {
+          principles: "Nguyên Tắc<br>Vận Hành",
+          master: "Vòng Đời<br>Tổng Thể<br>(End-to-End)",
+          support: "Luồng<br>Hỗ Trợ<br>(Chạy Xuyên Suốt)",
+          roles: "Vai Trò<br>Chính (RACI)",
+          systems: "Hệ Thống &<br>Tích Hợp"
+        },
+        detail: {
+          click: "Xem chi tiết",
+          close: "Đóng chi tiết",
+          workflow: "Workflow",
+          input: "Đầu vào",
+          output: "Đầu ra",
+          mapTitle: "Visualize Quy trình / Bước xử lý",
+          mapSubtitle: "Các stage nội bộ và quan hệ input-output giữa các workflow",
+          stage: "bước",
+          from: "Từ W",
+          to: "Sang W",
+          business: "Nhu cầu",
+          lifecycle: "Vòng đời",
+          closed: "Đóng vòng đời",
+          mapCaption: "Input -> stage nội bộ -> output, với các supporting flow chạy xuyên suốt.",
+          inputRelation: "Quan hệ input",
+          workflowOutput: "Output workflow",
+          nextHandoff: "Bàn giao tiếp theo",
+          start: "Bắt đầu từ nhu cầu business, HR, user hoặc cảnh báo monitoring",
+          end: "Trạng thái cuối phục vụ audit, compliance và báo cáo lifecycle",
+          receives: "nhận",
+          legend: ["Input từ workflow trước", "Stage của workflow đang xem", "Output sang workflow sau", "Supporting flow chạy ngang"]
+        },
+        roleDetail: {
+          title: "Chi tiết vai trò",
+          close: "Đóng chi tiết vai trò",
+          responsibilities: "Vai trò này thực hiện gì",
+          accountability: "Chịu trách nhiệm / accountable cho việc gì",
+          handoffs: "Bàn giao chính",
+          workflows: "Workflow liên quan chính"
+        },
+        principles: [
+          ["✓", "Một Nguồn Dữ Liệu Chuẩn", "Toàn bộ dữ liệu trong CMDB<br>Một phiên bản sự thật"],
+          ["♙", "Tập Trung User & Business", "Trải nghiệm đơn giản, nhanh, tin cậy"],
+          ["↻", "Đi Theo Vòng Đời", "Kiểm soát end-to-end từ request đến thu hồi"],
+          ["▣", "Security First", "Least privilege, zero trust, compliance by design"],
+          ["↗", "Tự Động & Đo Lường Được", "Automation, integration, quyết định dựa trên dữ liệu"]
+        ],
+        supportFlows: [
+          ["✓", "Bảo mật & Tuân thủ", "Zero Trust Access, MFA, mã hóa, thực thi policy, audit & log"],
+          ["♧", "Truyền thông", "Thông báo, nhắc việc, escalation, announcement"],
+          ["▤", "Quản lý tri thức", "Solution, FAQ, known error, best practice"],
+          ["↗", "Báo cáo & Phân tích", "SLA, KPI, trend, capacity, cost, compliance"],
+          ["⚙", "Tự động hóa & Tích hợp", "API, webhook, orchestration, tự động tạo task & ticket"]
+        ],
+        roles: [
+          ["#0f3d91", "▤", "User", "R", "Tạo request, cung cấp thông tin, xác nhận kết quả"],
+          ["#4b54a2", "✓", "Manager", "A", "Phê duyệt request, xác nhận nhu cầu business"],
+          ["#006c93", "☏", "IT Service Desk (L1)", "R", "Triage, hỗ trợ ban đầu, assign, communicate"],
+          ["#007263", "▣", "Local IT (L1/L2)", "R", "Xử lý sự cố, quản lý asset tại local"],
+          ["#5b7f42", "♧", "PACT IT Core (L2/L3)", "A", "Govern, escalate, hỗ trợ phức tạp, chuẩn vận hành"],
+          ["#cf5d10", "⬟", "Infra / Security", "C", "Infrastructure, security, access governance"],
+          ["#d06b1d", "PO", "Procurement", "R", "Vendor, PO, contract, delivery, cost control"],
+          ["#51449a", "$", "Finance", "A", "Budget, approval, payment, cost tracking"],
+          ["#372863", "HR", "HR", "C", "Onboarding, offboarding, dữ liệu nhân sự"]
+        ],
+        roleDetails: [
+          {
+            summary: "Người yêu cầu và người nhận dịch vụ IT. User cung cấp ngữ cảnh cần thiết và xác nhận dịch vụ sau khi IT hoàn tất.",
+            responsibilities: ["Tạo request hoặc incident qua kênh được quy định.", "Cung cấp đầy đủ thông tin, đính kèm, vị trí, thiết bị và ngữ cảnh business.", "Phản hồi khi IT cần làm rõ và xác nhận kết quả cuối cùng."],
+            accountability: ["Độ chính xác của thông tin trong request.", "Xác nhận kịp thời kết quả xử lý đạt hoặc chưa đạt.", "Tuân thủ chính sách security và acceptable use."],
+            handoffs: ["Gửi ticket cho IT Service Desk.", "Xác nhận resolution lại cho Service Desk hoặc Local IT.", "Hoàn trả asset đã cấp phát khi offboarding."],
+            workflows: ["Kích Hoạt / Yêu Cầu", "Quản Lý Dịch Vụ", "Thu Hồi & Decommission"]
+          },
+          {
+            summary: "Người phê duyệt business, xác nhận request có phù hợp với vai trò, ngân sách và mức ưu tiên hay không.",
+            responsibilities: ["Phê duyệt hoặc từ chối request theo nhu cầu business.", "Xác nhận priority, cost center và ownership của manager.", "Escalate khi có ảnh hưởng business khẩn cấp."],
+            accountability: ["Business justification và quyết định phê duyệt.", "Budget hoặc policy exception khi cần manager approval.", "Phê duyệt đúng hạn để không làm chậm SLA."],
+            handoffs: ["Nhận approval task từ ITSM.", "Bàn giao scope đã phê duyệt cho IT Service Desk / PACT IT Core.", "Tham vấn Finance hoặc HR khi budget hoặc employee status chưa rõ."],
+            workflows: ["Phê Duyệt & Xác Thực", "Kiểm Tra Asset / Mua Sắm", "Cấp Phát & Truy Cập"]
+          },
+          {
+            summary: "Đầu mối ITSM tuyến đầu. Service Desk triage, giao việc, giao tiếp với user và giữ ticket đi đúng lifecycle.",
+            responsibilities: ["Phân loại ticket, đặt priority, kiểm tra thông tin bắt buộc.", "Hỗ trợ L1 và route tới Local IT, PACT IT Core, Infra/Security hoặc Procurement.", "Theo dõi communication, SLA và chất lượng đóng ticket."],
+            accountability: ["Phân loại, assign và giao tiếp với user đúng cách.", "First response SLA và ticket hygiene.", "Ghi nhận knowledge cho các lỗi lặp lại."],
+            handoffs: ["Nhận request từ user, HR trigger và monitoring alert.", "Escalate issue chưa xử lý được cho owner L2/L3.", "Trả summary resolution cho requester."],
+            workflows: ["Kích Hoạt / Yêu Cầu", "Phê Duyệt & Xác Thực", "Quản Lý Dịch Vụ", "Bảo Trì / Thay Thế"]
+          },
+          {
+            summary: "Đội IT tại office, phụ trách hỗ trợ trực tiếp, xử lý thiết bị vật lý và thao tác asset tại local.",
+            responsibilities: ["Xử lý issue L1/L2 tại local và hỗ trợ thiết bị end-user.", "Chuẩn bị, bàn giao, thu hồi và kiểm tra asset vật lý tại office.", "Escalate vấn đề corporate system, security hoặc cross-office cho PACT IT Core."],
+            accountability: ["Chất lượng xử lý local và trạng thái asset local chính xác.", "Quản lý custody của thiết bị trong lúc cấp phát, sửa chữa và thu hồi.", "Tuân thủ chuẩn PACT, không tự ý thay đổi core system."],
+            handoffs: ["Nhận task được assign từ Service Desk.", "Bàn giao issue phức tạp cho PACT IT Core hoặc Infra/Security.", "Cập nhật CMDB sau khi hoàn tất thao tác local."],
+            workflows: ["Cấp Phát & Truy Cập", "Quản Lý Dịch Vụ", "Bảo Trì / Thay Thế", "Thu Hồi & Decommission"]
+          },
+          {
+            summary: "Control tower trung tâm cho IT standard, governance, hỗ trợ phức tạp, chất lượng CMDB và ownership end-to-end của lifecycle.",
+            responsibilities: ["Sở hữu thiết kế workflow ITSM, standard, SLA model và process governance.", "Xử lý escalation L2/L3 và điều phối resolution đa đội.", "Quản lý CMDB, reporting, automation và lifecycle policy."],
+            accountability: ["Chất lượng quy trình end-to-end và continuous improvement.", "Chuẩn vận hành cho asset, access, service management và security control.", "Visibility cho management thông qua KPI và reporting."],
+            handoffs: ["Nhận escalation từ Service Desk và Local IT.", "Tham vấn Infra/Security, Procurement, Finance, HR và vendor.", "Đưa cải tiến quay lại workflow rule và knowledge base."],
+            workflows: ["Tất cả workflow", "Reporting & Analytics", "Automation & Integration"]
+          },
+          {
+            summary: "Vai trò chuyên môn về infrastructure, identity, endpoint security, monitoring và compliance control.",
+            responsibilities: ["Xác thực và triển khai control về security, access, endpoint và infrastructure.", "Điều tra alert monitoring/security và hỗ trợ incident response.", "Định nghĩa baseline cho MDM, patching, least privilege và audit evidence."],
+            accountability: ["Security và compliance posture cho device, access và infrastructure.", "Độ chính xác của remediation và access governance.", "Bằng chứng audit-ready và policy enforcement."],
+            handoffs: ["Nhận escalation security hoặc infrastructure từ Service Desk / PACT IT Core.", "Bàn giao remediation task lại cho Local IT hoặc user owner.", "Tham vấn Compliance/Legal khi cần evidence hoặc regulatory control."],
+            workflows: ["Cấp Phát & Truy Cập", "Sử Dụng & Giám Sát", "Quản Lý Dịch Vụ", "Bảo Trì / Thay Thế"]
+          },
+          {
+            summary: "Owner thực thi mua sắm, điều phối vendor, theo dõi PO, delivery và dữ liệu thương mại của asset.",
+            responsibilities: ["Lấy quote, điều phối vendor order và theo dõi PO/delivery.", "Đảm bảo item mua đúng chuẩn đã phê duyệt và đúng budget.", "Cung cấp dữ liệu thương mại cho đăng ký CMDB."],
+            accountability: ["Thực thi procurement và follow-up vendor.", "Độ chính xác của PO, quote, delivery, warranty và contract information.", "Visibility về cost và delivery cho request owner."],
+            handoffs: ["Nhận procurement task đã phê duyệt từ ITSM.", "Bàn giao dữ liệu asset/license đã nhận cho CMDB registration.", "Phối hợp Finance về budget/payment và vendor về delivery."],
+            workflows: ["Kiểm Tra Asset / Mua Sắm", "Đăng Ký Asset (CMDB)", "Bảo Trì / Thay Thế"]
+          },
+          {
+            summary: "Đối tác financial approval và cost-control cho budget, PO, payment và cost allocation.",
+            responsibilities: ["Xác thực budget availability và yêu cầu payment.", "Phê duyệt financial exception hoặc purchase giá trị cao.", "Theo dõi cost center, payment status và asset/license spend."],
+            accountability: ["Budget approval và financial control.", "Payment readiness và độ chính xác cost tracking.", "Spend visibility cho asset và license lifecycle."],
+            handoffs: ["Nhận budget hoặc PO information từ Procurement / PACT IT Core.", "Bàn giao payment confirmation hoặc budget decision lại cho Procurement.", "Cung cấp cost data cho reporting và optimization."],
+            workflows: ["Phê Duyệt & Xác Thực", "Kiểm Tra Asset / Mua Sắm", "Reporting & Analytics"]
+          },
+          {
+            summary: "Nguồn dữ liệu employee lifecycle và master data nhân sự cho onboarding, thay đổi vai trò và offboarding.",
+            responsibilities: ["Cung cấp dữ liệu new joiner, mover, leaver và employee profile.", "Trigger onboarding/offboarding task đúng thời điểm.", "Xác nhận employee status, department, manager và effective date."],
+            accountability: ["Độ chính xác và kịp thời của dữ liệu employee lifecycle.", "Offboarding trigger đúng hạn để bảo vệ access và asset return.", "Phối hợp với manager về role và ngày bắt đầu/kết thúc."],
+            handoffs: ["Gửi HR lifecycle trigger vào ITSM.", "Tham vấn Manager và Service Desk khi thiếu employee data.", "Nhận xác nhận khi onboarding/offboarding IT task hoàn tất."],
+            workflows: ["Kích Hoạt / Yêu Cầu", "Cấp Phát & Truy Cập", "Thu Hồi & Decommission"]
+          }
+        ],
+        systems: [
+          ["#007263", "M", "ManageEngine ServiceDesk Plus", "ITSM, CMDB, Asset, Workflow, Report"],
+          ["#006c93", "D", "MDM", "Mosyle / Intune quản lý thiết bị"],
+          ["#4285f4", "G", "Google Workspace", "Identity, Email, Collaboration"],
+          ["#df1111", "Z", "Zabbix", "Monitoring hạ tầng"],
+          ["#264b9b", "W", "Wazuh", "Security Monitoring & Threat Detection"],
+          ["#51449a", "H", "HR System", "Dữ liệu nhân sự, lifecycle trigger"],
+          ["#c68105", "$", "Finance / ERP", "Budget, PO, payment"],
+          ["#0f3d91", "V", "Vendor Portal", "Quote, PO tracking, delivery"]
+        ],
+        outcomesTitle: "Kết Quả Mang Lại",
+        outcomes: [
+          ["↻", "Trải Nghiệm Tốt Hơn", "Xử lý nhanh hơn, self-service, minh bạch"],
+          ["✓", "Bảo Mật Mạnh Hơn", "Least privilege, compliance, đầy đủ audit trail"],
+          ["▤", "Năng Suất Cao Hơn", "Hệ thống ổn định, giảm downtime"],
+          ["$", "Tối Ưu Chi Phí", "Đúng asset, đúng usage, tuân thủ license"],
+          ["↗", "Quyết Định Theo Dữ Liệu", "Real-time visibility, actionable insight"]
+        ],
+        kpiTitle: "Ví Dụ KPI Chính",
+        kpis: ["SLA Compliance >= 95%", "First Response Time (P1) <= 1 giờ", "MTTR (P1) <= 4 giờ", "Asset Inventory Accuracy >= 98%", "Device Compliance >= 95%", "License Compliance = 100%", "Asset Allocation Time <= 1 ngày làm việc"],
+        raciTitle: "Chú Giải RACI",
+        raci: [
+          ["#0f3d91", "R", "Responsible", "Người thực hiện công việc"],
+          ["#007263", "A", "Accountable", "Người chịu trách nhiệm kết quả"],
+          ["#c68105", "C", "Consulted", "Người cung cấp input"],
+          ["#51449a", "I", "Informed", "Người được cập nhật thông tin"]
+        ],
+        note: "<b>Ghi chú:</b> Workflow có thể cấu hình trong ManageEngine ServiceDesk Plus và tự động hóa bằng Workflow, Business Rule, SLA, và Integration.",
+        version: "Version 1.0 | May 2026",
+        workflows: [
+          {
+            id: "trigger", number: 1, tone: "#0f3d91", icon: "▤", title: "Kích Hoạt / Yêu Cầu", compact: "Kích Hoạt / Yêu Cầu",
+            bullets: ["Nhân sự mới", "Yêu cầu thiết bị", "Yêu cầu truy cập", "Incident / Issue", "Change Request", "Offboarding"],
+            summary: "Workflow bắt đầu khi có nhu cầu business, sự kiện HR, cảnh báo monitoring hoặc yêu cầu từ user. Tất cả được đưa vào ITSM Portal để tạo ticket và gắn đúng ngữ cảnh.",
+            inputs: ["Sự kiện nhân sự từ HR System", "Yêu cầu của user qua portal / chat / email", "Cảnh báo monitoring từ Zabbix / Wazuh", "Yêu cầu từ manager hoặc business owner"],
+            outputs: ["Ticket có category, requester, priority", "Bắt đầu tính SLA", "Luồng phê duyệt cần thiết", "Ngữ cảnh cho Service Desk triage"],
+            stages: [["Ghi nhận yêu cầu", "Nhận thông tin, đính kèm, vị trí, người yêu cầu và nhu cầu business."], ["Phân loại", "Phân loại incident, service request, asset, access, change hoặc offboarding."], ["Kiểm tra đầy đủ thông tin", "Kiểm tra thông tin bắt buộc và tự động yêu cầu bổ sung nếu thiếu."], ["Chuyển phê duyệt", "Chuyển ticket sang workflow phê duyệt nếu cần ngân sách, quyền truy cập hoặc thay đổi hệ thống."]]
+          },
+          {
+            id: "approval", number: 2, tone: "#1e4fb2", icon: "♧", title: "Phê Duyệt & Xác Thực", compact: "Phê Duyệt",
+            bullets: ["Manager phê duyệt", "IT xác thực", "Kiểm tra policy & budget", "Thiết lập SLA & priority"],
+            summary: "Xác thực nhu cầu, người phê duyệt, chính sách và ngân sách trước khi IT cam kết thực hiện.",
+            inputs: ["Ticket từ Kích Hoạt / Yêu Cầu", "Quy tắc phê duyệt của manager", "Policy, budget, entitlement", "Ma trận SLA"],
+            outputs: ["Kết quả phê duyệt / từ chối", "Priority và SLA chính thức", "Phạm vi đã xác thực", "Luồng mua sắm hoặc cấp quyền"],
+            stages: [["Manager phê duyệt", "Quản lý xác nhận nhu cầu business và mức ưu tiên."], ["IT xác thực", "Service Desk / PACT IT kiểm tra tính hợp lệ và khả năng thực hiện."], ["Kiểm tra policy và budget", "Đối chiếu chính sách bảo mật, license, thiết bị và ngân sách."], ["Chốt SLA", "Gán SLA, owner, queue và điều kiện escalation."]]
+          },
+          {
+            id: "procurement", number: 3, tone: "#006c93", icon: "⌕", title: "Kiểm Tra Asset / Mua Sắm", compact: "Kiểm Tra Asset",
+            bullets: ["Kiểm tra tồn kho", "Có sẵn -> bỏ qua mua sắm", "Không có -> procurement workflow", "Vendor & PO"],
+            summary: "Kiểm tra tồn kho và phân quyền sử dụng asset. Nếu không có sẵn, workflow tạo procurement path với vendor, báo giá, PO và tracking giao hàng.",
+            inputs: ["Request đã được phê duyệt", "Dữ liệu CMDB / inventory", "Danh mục chuẩn asset", "Phê duyệt budget"],
+            outputs: ["Asset đã được giữ chỗ hoặc task mua sắm", "PO / đơn hàng vendor", "Ngày giao dự kiến", "Cập nhật trạng thái mua sắm"],
+            stages: [["Tìm trong inventory", "Kiểm tra thiết bị, license, model, cấu hình và tình trạng sẵn sàng."], ["Giữ chỗ hoặc bỏ qua", "Nếu có sẵn thì giữ asset; nếu không thì tạo task mua sắm."], ["Báo giá vendor", "Lấy báo giá, so sánh chuẩn thiết bị và điều kiện giao hàng."], ["PO và giao hàng", "Tạo PO, theo dõi giao hàng, cập nhật timeline về ticket."]]
+          },
+          {
+            id: "registration", number: 4, tone: "#007263", icon: "▧", title: "Đăng Ký Asset (CMDB)", compact: "Đăng Ký CMDB",
+            bullets: ["Tạo asset record", "Serial, model, warranty", "Liên kết PO / contract", "Status = Available"],
+            summary: "Mỗi asset phải có bản ghi CMDB trước khi cấp phát. Đây là single source of truth cho ownership, warranty, cost, compliance và lifecycle.",
+            inputs: ["Asset / license đã nhận", "Invoice vendor, PO, warranty", "Phân loại asset chuẩn", "Security baseline"],
+            outputs: ["Bản ghi asset trong CMDB", "Status = Available", "PO / contract đã liên kết", "Bằng chứng asset sẵn sàng cho audit"],
+            stages: [["Nhận và kiểm tra", "Xác nhận thiết bị hoặc license đã nhận, đúng model, đúng cấu hình."], ["Tạo bản ghi CMDB", "Nhập serial, model, warranty, owner tạm thời, location, cost center."], ["Liên kết dữ liệu thương mại", "Liên kết PO, hợp đồng, vendor, invoice và warranty."], ["Đánh dấu sẵn sàng", "Chuyển status sang Available để workflow cấp phát có thể sử dụng."]]
+          },
+          {
+            id: "allocation", number: 5, tone: "#5b7f42", icon: "♙", title: "Cấp Phát & Truy Cập", compact: "Cấp Phát & Access",
+            bullets: ["Gán asset cho user", "Deploy & configure", "Tạo / cập nhật account", "Cấp quyền RBAC", "Status = In Use"],
+            summary: "Cấp phát asset, tài khoản và quyền truy cập theo RBAC. Workflow kết nối CMDB, MDM, identity và onboarding để đảm bảo đúng người, đúng quyền, đúng cấu hình.",
+            inputs: ["Asset Available trong CMDB", "Phạm vi access đã phê duyệt", "Hồ sơ nhân sự từ HR", "Security baseline và ma trận RBAC"],
+            outputs: ["Asset / account đã được gán", "Thiết bị đã enroll MDM", "Access đã cấp kèm audit trail", "Status = In Use"],
+            stages: [["Gán owner", "Gán asset hoặc license cho user, phòng ban, location và cost center."], ["Deploy cấu hình", "Enroll MDM, cài baseline, WiFi, security agent và productivity apps."], ["Tạo hoặc cập nhật account", "Tạo identity, group, mailbox, collaboration access."], ["Cấp quyền RBAC", "Cấp quyền theo vai trò, ghi audit trail và thông báo cho user."]]
+          },
+          {
+            id: "usage", number: 6, tone: "#c68105", icon: "▥", title: "Sử Dụng & Giám Sát", compact: "Giám Sát",
+            bullets: ["Device compliance (MDM)", "Monitoring (Zabbix)", "Security (Wazuh)", "License compliance", "Update & patching"],
+            summary: "Theo dõi thiết bị, license, bảo mật và hiệu năng trong suốt thời gian sử dụng. Đầu ra là cảnh báo, insight và bằng chứng compliance.",
+            inputs: ["Asset status = In Use", "Telemetry từ MDM", "Event từ Zabbix / Wazuh", "Policy về license và patch"],
+            outputs: ["Trạng thái compliance", "Cảnh báo monitoring", "Task patch và remediation", "Insight về usage và cost"],
+            stages: [["Thu thập telemetry", "Đồng bộ trạng thái MDM, agent, patch, encryption, login và usage license."], ["Đánh giá compliance", "So sánh với baseline về security, license, version và configuration."], ["Tạo cảnh báo", "Tạo ticket hoặc task khi có non-compliance, incident hoặc threshold breach."], ["Báo cáo xu hướng", "Cập nhật dashboard về usage, capacity, cost và risk."]]
+          },
+          {
+            id: "service", number: 7, tone: "#cf5d10", icon: "☏", title: "Quản Lý Dịch Vụ (Trong Lifecycle)", compact: "Service Mgmt",
+            bullets: ["Incident management", "Access management", "Change management", "Problem management", "Knowledge base"],
+            summary: "Xử lý các sự kiện phát sinh trong vòng đời asset: incident, request, access, change và problem. Knowledge base được cập nhật để tăng self-service và first-contact resolution.",
+            inputs: ["Cảnh báo monitoring", "Incident / request từ user", "Nhu cầu thay đổi access", "Known error / problem record"],
+            outputs: ["Ticket đã xử lý", "Change record", "Knowledge article", "Problem / hành động RCA"],
+            stages: [["Triage và assign", "Service Desk phân tích mức độ ảnh hưởng, category và queue xử lý."], ["Xử lý hoặc escalation", "Local IT xử lý L1/L2; PACT IT Core, Infra/Security xử lý L3 nếu cần."], ["Xác thực và đóng ticket", "Xác nhận với requester, cập nhật root cause, resolution và SLA."], ["Xuất bản tri thức", "Biến lỗi lặp lại thành FAQ, known error, runbook hoặc automation rule."]]
+          },
+          {
+            id: "maintenance", number: 8, tone: "#51449a", icon: "⚒", title: "Bảo Trì / Thay Thế", compact: "Bảo Trì",
+            bullets: ["Chẩn đoán issue", "Sửa chữa / bảo trì", "Thay thế nếu cần", "Cập nhật asset record", "Theo dõi lifecycle"],
+            summary: "Quản lý bảo trì, sửa chữa, thay thế và cập nhật tình trạng asset. Stage này giữ CMDB chính xác và giúp quyết định repair hay replace dựa trên chi phí, rủi ro, warranty.",
+            inputs: ["Kết quả incident / chẩn đoán", "Dữ liệu warranty và sửa chữa", "Tình trạng và tuổi thiết bị", "Policy thay thế thiết bị"],
+            outputs: ["Asset đã sửa hoặc thay thế", "Status CMDB đã cập nhật", "Record warranty / cost", "Quyết định lifecycle"],
+            stages: [["Chẩn đoán issue", "Xác định lỗi hardware, software, cấu hình, security hoặc user environment."], ["Luồng sửa chữa", "Sửa chữa nội bộ hoặc vendor warranty, ghi nhận chi phí và downtime."], ["Quyết định thay thế", "Dựa vào warranty, tuổi thiết bị, chi phí và mức độ ảnh hưởng để thay thế nếu cần."], ["Cập nhật lifecycle", "Cập nhật CMDB, gán asset mới, thu hồi asset cũ hoặc chuyển sang disposal path."]]
+          },
+          {
+            id: "return", number: 9, tone: "#372863", icon: "□", title: "Thu Hồi & Decommission", compact: "Thu Hồi",
+            bullets: ["Offboarding trigger", "Thu hồi asset", "Xóa dữ liệu & làm sạch", "Cập nhật status", "Retired / Disposed"],
+            summary: "Đóng vòng đời bằng thu hồi asset, revoke access, xóa dữ liệu và cập nhật CMDB. Workflow này đặc biệt quan trọng cho offboarding, bảo mật và audit.",
+            inputs: ["Offboarding trigger từ HR", "Danh sách asset đã cấp phát", "Inventory quyền truy cập", "Policy lưu giữ dữ liệu và disposal"],
+            outputs: ["Asset đã thu hồi / retired", "Access đã revoke", "Bằng chứng data wipe", "Trạng thái lifecycle cuối trong CMDB"],
+            stages: [["Kích hoạt offboarding", "HR event hoặc manager request tạo task thu hồi asset và revoke access."], ["Thu hồi và xác minh", "Thu hồi thiết bị, license, token; đối chiếu với CMDB assignment."], ["Xóa dữ liệu và revoke", "Xóa dữ liệu, disable account, revoke group / app access và ghi bằng chứng."], ["Retire hoặc tái sử dụng", "Chuyển status về Available, Retired, Disposed hoặc Repair theo điều kiện thiết bị."]]
+          }
+        ]
+      }
+    };
+
+    let currentLang = "en";
+    let activeWorkflowId = "";
+    let activeRoleIndex = null;
+
+    const $ = (id) => document.getElementById(id);
+    const preferredLanguage = () => {
+      const saved = localStorage.getItem("pactWorkflowLanguage");
+      if (saved === "en" || saved === "vi") return saved;
+      const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+      return browserLang.toLowerCase().startsWith("vi") ? "vi" : "en";
+    };
+
+    function data() {
+      return I18N[currentLang];
+    }
+
+    function workflowData() {
+      return data().workflows;
+    }
+
+    function renderStatic() {
+      const t = data();
+      document.documentElement.lang = currentLang;
+      document.title = t.title;
+      $("pageTitle").textContent = t.title;
+      $("pageSubtitle").textContent = t.subtitle;
+      $("principles").setAttribute("aria-label", currentLang === "vi" ? "Nguyên tắc vận hành" : "Our principles");
+      $("principles").innerHTML = `<div class="lane-title">${t.lanes.principles}</div>` + t.principles.map((item) => `
+        <div class="principle"><div class="icon">${item[0]}</div><div><b>${item[1]}</b><span>${item[2]}</span></div></div>
+      `).join("");
+      $("masterLane").innerHTML = t.lanes.master;
+      $("supportLane").innerHTML = t.lanes.support;
+      $("rolesLane").innerHTML = t.lanes.roles;
+      $("systemsLane").innerHTML = t.lanes.systems;
+      $("supportGrid").innerHTML = t.supportFlows.map((item) => `
+        <div class="support-card"><div class="icon">${item[0]}</div><div><b>${item[1]}</b><p>${item[2]}</p></div></div>
+      `).join("");
+      $("rolesGrid").innerHTML = t.roles.map((item) => `
+        <button class="role-card" type="button" data-role-index="${t.roles.indexOf(item)}" style="--role:${item[0]}" aria-label="${t.roleDetail.title}: ${item[2]}"><div class="role-icon" aria-hidden="true">${item[1]}</div><b>${item[2]}</b><div class="raci-dot">${item[3]}</div><p>${item[4]}</p></button>
+      `).join("");
+      $("rolesGrid").querySelectorAll(".role-card").forEach((card) => {
+        card.addEventListener("click", () => openRoleDetail(Number(card.dataset.roleIndex)));
+      });
+      $("systemsGrid").innerHTML = t.systems.map((item) => `
+        <div class="system-card" style="--mark:${item[0]}"><div class="logo-mark">${item[1]}</div><div><b>${item[2]}</b><p>${item[3]}</p></div></div>
+      `).join("");
+      $("outcomesPanel").innerHTML = `<h3>${t.outcomesTitle}</h3>` + t.outcomes.map((item) => `
+        <div class="outcome"><div class="icon">${item[0]}</div><div><b>${item[1]}</b><span>${item[2]}</span></div></div>
+      `).join("");
+      $("kpiPanel").innerHTML = `<h3>${t.kpiTitle}</h3><ul class="side-list">${t.kpis.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+      $("raciPanel").innerHTML = `<h3>${t.raciTitle}</h3>` + t.raci.map((item) => `
+        <div class="raci-line"><div class="raci-dot" style="--role:${item[0]}">${item[1]}</div><div><b>${item[2]}</b><span>${item[3]}</span></div></div>
+      `).join("");
+      $("note").innerHTML = `<span>${t.note}</span><span>${t.version}</span>`;
+      $("inputLabel").textContent = t.detail.input;
+      $("outputLabel").textContent = t.detail.output;
+      $("mapTitle").textContent = t.detail.mapTitle;
+      $("mapSubtitle").textContent = t.detail.mapSubtitle;
+      $("legendStrip").innerHTML = t.detail.legend.map((label, index) => {
+        const colors = ["#0f3d91", "#007263", "#c68105", "#51449a"];
+        return `<span class="legend-chip"><span class="swatch" style="--chip:${colors[index]}"></span>${label}</span>`;
+      }).join("");
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.lang === currentLang);
+        button.setAttribute("aria-pressed", button.dataset.lang === currentLang ? "true" : "false");
+      });
+      $("closeDetail").setAttribute("aria-label", t.detail.close);
+      $("closeRoleDetail").setAttribute("aria-label", t.roleDetail.close);
+      $("roleResponsibilitiesLabel").textContent = t.roleDetail.responsibilities;
+      $("roleAccountabilityLabel").textContent = t.roleDetail.accountability;
+      $("roleHandoffsLabel").textContent = t.roleDetail.handoffs;
+      $("roleWorkflowsLabel").textContent = t.roleDetail.workflows;
+      if (activeRoleIndex !== null && $("roleShell").classList.contains("is-open")) {
+        renderRoleDetail(activeRoleIndex);
+      }
+    }
+
+    function renderWorkflowCardsI18n() {
+      const t = data();
+      $("workflowGrid").innerHTML = workflowData().map((wf) => `
+        <button class="workflow" type="button" data-id="${wf.id}" style="--tone:${wf.tone}" aria-label="${t.detail.click}: ${wf.title}">
+          <div class="workflow-head">
+            <span class="badge">${wf.number}</span>
+            <h3>${wf.compact}</h3>
+          </div>
+          <div class="icon big-icon">${wf.icon}</div>
+          <ul>${wf.bullets.map((item) => `<li>${item}</li>`).join("")}</ul>
+          <div class="hint">${t.detail.click}</div>
+        </button>
+      `).join("");
+      $("workflowGrid").querySelectorAll(".workflow").forEach((card) => {
+        card.addEventListener("click", () => openWorkflowI18n(card.dataset.id));
+      });
+    }
+
+    function listI18n(items) {
+      return items.map((item) => `<li>${item}</li>`).join("");
+    }
+
+    function renderRoleDetail(index) {
+      const t = data();
+      const role = t.roles[index];
+      const details = t.roleDetails[index];
+      if (!role || !details) return;
+      $("roleKicker").textContent = `${t.roleDetail.title} / RACI ${role[3]}`;
+      $("roleTitle").textContent = role[2];
+      $("roleSummary").textContent = details.summary;
+      $("roleResponsibilities").innerHTML = listI18n(details.responsibilities);
+      $("roleAccountability").innerHTML = listI18n(details.accountability);
+      $("roleHandoffs").innerHTML = listI18n(details.handoffs);
+      $("roleWorkflows").innerHTML = listI18n(details.workflows);
+      $("rolesGrid").querySelectorAll(".role-card").forEach((card) => {
+        card.classList.toggle("is-active", Number(card.dataset.roleIndex) === index);
+      });
+    }
+
+    function openRoleDetail(index) {
+      activeRoleIndex = index;
+      renderRoleDetail(index);
+      $("roleShell").classList.add("is-open");
+    }
+
+    function openWorkflowI18n(id) {
+      const t = data();
+      const workflows = workflowData();
+      const wf = workflows.find((item) => item.id === id) || workflows[0];
+      activeWorkflowId = wf.id;
+      document.documentElement.style.setProperty("--active-tone", wf.tone);
+      $("workflowGrid").querySelectorAll(".workflow").forEach((card) => {
+        card.classList.toggle("is-active", card.dataset.id === wf.id);
+      });
+      $("detailKicker").textContent = `${t.detail.workflow} ${wf.number} / 9`;
+      $("detailTitle").textContent = wf.title;
+      $("detailSummary").textContent = wf.summary;
+      $("detailInputs").innerHTML = listI18n(wf.inputs);
+      $("detailOutputs").innerHTML = listI18n(wf.outputs);
+      $("stageList").innerHTML = wf.stages.map((stage, index) => `
+        <div class="stage">
+          <div class="stage-num">${index + 1}</div>
+          <div><b>${stage[0]}</b><p>${stage[1]}</p></div>
+        </div>
+      `).join("");
+      renderMapI18n(wf);
+      renderRelationsI18n(wf);
+      $("detailShell").classList.add("is-open");
+    }
+
+    function renderRelationsI18n(wf) {
+      const t = data();
+      const workflows = workflowData();
+      const index = workflows.findIndex((item) => item.id === wf.id);
+      const prev = workflows[index - 1];
+      const next = workflows[index + 1];
+      const inherited = prev ? `${prev.title}: ${prev.outputs.slice(0, 2).join("; ")}` : t.detail.start;
+      const handoff = next ? `${next.title}: ${t.detail.receives} ${wf.outputs.slice(0, 2).join("; ")}` : t.detail.end;
+      $("relationGrid").innerHTML = `
+        <div class="relation-card"><b>${t.detail.inputRelation}</b>${inherited}</div>
+        <div class="relation-card"><b>${t.detail.workflowOutput}</b>${wf.outputs.slice(0, 3).join("; ")}</div>
+        <div class="relation-card"><b>${t.detail.nextHandoff}</b>${handoff}</div>
+      `;
+    }
+
+    function svgLineSpans(text, x, firstY, maxChars = 16, lineGap = 12) {
+      const words = text.split(" ");
+      const lines = [];
+      let line = "";
+      words.forEach((word) => {
+        const next = line ? `${line} ${word}` : word;
+        if (next.length > maxChars && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = next;
+        }
+      });
+      if (line) lines.push(line);
+      return lines.slice(0, 3).map((item, index) => `
+        <tspan x="${x}" y="${firstY + index * lineGap}">${item}</tspan>
+      `).join("");
+    }
+
+    function renderMapI18n(wf) {
+      const t = data();
+      const workflows = workflowData();
+      const svg = $("processMap");
+      const index = workflows.findIndex((item) => item.id === wf.id);
+      const prev = workflows[index - 1];
+      const next = workflows[index + 1];
+      const stageWidth = 142;
+      const startX = 165;
+      const y = 92;
+      const stageNodes = wf.stages.map((stage, i) => {
+        const x = startX + i * stageWidth;
+        const label = svgLineSpans(stage[0], x + 58, y + 20);
+        return `
+          <rect x="${x}" y="${y}" width="116" height="66" rx="8" fill="#ffffff" stroke="${wf.tone}" stroke-width="2"></rect>
+          <circle cx="${x + 11}" cy="${y - 2}" r="11" fill="${wf.tone}" stroke="#ffffff" stroke-width="2"></circle>
+          <text x="${x + 11}" y="${y + 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${i + 1}</text>
+          <text text-anchor="middle" font-size="10" font-weight="700" fill="#051f63">${label}</text>
+          <text x="${x + 58}" y="${y + 55}" text-anchor="middle" font-size="9" fill="#526078">${t.detail.stage}</text>
+          ${i < wf.stages.length - 1 ? `<path d="M ${x + 116} ${y + 33} L ${x + stageWidth - 12} ${y + 33}" stroke="#051f63" stroke-width="2" marker-end="url(#arrow)"></path>` : ""}
+        `;
+      }).join("");
+      const supportLines = data().supportFlows.map((item, i) => {
+        const sy = 176 + i * 12;
+        return `
+          <path d="M 145 ${sy} H 748" stroke="#51449a" stroke-width="1.4" stroke-dasharray="5 5" opacity=".68"></path>
+          <text x="760" y="${sy + 3}" font-size="9" fill="#51449a">${item[1]}</text>
+        `;
+      }).join("");
+      svg.innerHTML = `
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#051f63"></path></marker>
+          <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c68105"></path></marker>
+        </defs>
+        <rect x="12" y="78" width="118" height="82" rx="9" fill="#eef4ff" stroke="#0f3d91" stroke-width="2"></rect>
+        <text x="71" y="103" text-anchor="middle" font-size="11" font-weight="800" fill="#0f3d91">${t.detail.input.toUpperCase()}</text>
+        <text x="71" y="122" text-anchor="middle" font-size="10" fill="#071338">${prev ? t.detail.from + prev.number : t.detail.business}</text>
+        <text x="71" y="138" text-anchor="middle" font-size="10" fill="#071338">${prev ? prev.compact : "HR / User"}</text>
+        <path d="M 130 119 H 154" stroke="#0f3d91" stroke-width="2" marker-end="url(#arrow)"></path>
+        ${stageNodes}
+        <path d="M 733 121 H 764" stroke="#c68105" stroke-width="2.2" marker-end="url(#arrowOrange)"></path>
+        <rect x="772" y="78" width="116" height="82" rx="9" fill="#fff8ef" stroke="#c68105" stroke-width="2"></rect>
+        <text x="830" y="103" text-anchor="middle" font-size="11" font-weight="800" fill="#c68105">${t.detail.output.toUpperCase()}</text>
+        <text x="830" y="122" text-anchor="middle" font-size="10" fill="#071338">${next ? t.detail.to + next.number : t.detail.lifecycle}</text>
+        <text x="830" y="138" text-anchor="middle" font-size="10" fill="#071338">${next ? next.compact : t.detail.closed}</text>
+        <text x="16" y="24" font-size="13" font-weight="900" fill="#051f63">${t.detail.workflow} ${wf.number}: ${wf.title}</text>
+        <text x="16" y="43" font-size="11" fill="#526078">${t.detail.mapCaption}</text>
+        ${supportLines}
+      `;
+    }
+
+    function applyLanguage(lang, persist = true) {
+      currentLang = lang === "vi" ? "vi" : "en";
+      if (persist) localStorage.setItem("pactWorkflowLanguage", currentLang);
+      renderStatic();
+      renderWorkflowCardsI18n();
+      if (activeWorkflowId && $("detailShell").classList.contains("is-open")) {
+        openWorkflowI18n(activeWorkflowId);
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+    });
+
+    $("closeDetail").addEventListener("click", () => {
+      activeWorkflowId = "";
+      $("detailShell").classList.remove("is-open");
+      $("workflowGrid").querySelectorAll(".workflow").forEach((card) => card.classList.remove("is-active"));
+    });
+
+    $("closeRoleDetail").addEventListener("click", () => {
+      activeRoleIndex = null;
+      $("roleShell").classList.remove("is-open");
+      $("rolesGrid").querySelectorAll(".role-card").forEach((card) => card.classList.remove("is-active"));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        activeRoleIndex = null;
+        $("roleShell").classList.remove("is-open");
+        $("rolesGrid").querySelectorAll(".role-card").forEach((card) => card.classList.remove("is-active"));
+      }
+    });
+
+    currentLang = preferredLanguage();
+    applyLanguage(currentLang, false);
+  </script>
+</body>
+</html>
