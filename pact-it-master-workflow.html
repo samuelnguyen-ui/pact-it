@@ -229,7 +229,8 @@
     .master-row,
     .support-row,
     .roles-row,
-    .systems-row {
+    .systems-row,
+    .google-row {
       display: grid;
       grid-template-columns: 126px minmax(0, 1fr);
       gap: 12px;
@@ -240,6 +241,7 @@
     .support-row .lane-title { min-height: 112px; }
     .roles-row .lane-title { min-height: 170px; }
     .systems-row .lane-title { min-height: 92px; }
+    .google-row .lane-title { min-height: 152px; }
 
     .workflows {
       position: relative;
@@ -368,7 +370,8 @@
 
     .support-wrap,
     .roles-wrap,
-    .systems-wrap {
+    .systems-wrap,
+    .google-wrap {
       border: 1px solid var(--line);
       border-radius: 7px;
       background: rgba(247, 251, 255, .9);
@@ -383,6 +386,73 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
+    }
+
+    .google-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(245,250,255,.95));
+    }
+
+    .google-grid {
+      display: grid;
+      grid-template-columns: 1.15fr repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .google-card {
+      min-height: 126px;
+      border: 1px solid #d5e0ed;
+      border-radius: 7px;
+      background: #fff;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .google-card.primary {
+      border-color: #9bc3ff;
+      background: #f7fbff;
+    }
+
+    .google-card b {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--navy);
+      font-size: 12px;
+      line-height: 1.16;
+      margin-bottom: 7px;
+    }
+
+    .google-card p {
+      margin: 0;
+      color: #1d294d;
+      font-size: 10.5px;
+      line-height: 1.26;
+    }
+
+    .google-card ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .google-card li {
+      margin-bottom: 5px;
+      color: #1d294d;
+      font-size: 10px;
+      line-height: 1.22;
+    }
+
+    .sheet-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #1a8f52;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      flex: 0 0 auto;
     }
 
     .support-card,
@@ -937,7 +1007,8 @@
       .master-row,
       .support-row,
       .roles-row,
-      .systems-row {
+      .systems-row,
+      .google-row {
         grid-template-columns: 1fr;
       }
 
@@ -958,7 +1029,8 @@
       .workflows,
       .support-grid,
       .roles-grid,
-      .systems-grid {
+      .systems-grid,
+      .google-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -997,6 +1069,7 @@
       .support-grid,
       .roles-grid,
       .systems-grid,
+      .google-grid,
       .io-grid,
       .relation-grid {
         grid-template-columns: 1fr;
@@ -1062,6 +1135,13 @@
             <div class="lane-title" id="systemsLane">Systems &amp;<br>Integrations</div>
             <div class="systems-wrap">
               <div class="systems-grid" id="systemsGrid"></div>
+            </div>
+          </section>
+
+          <section class="google-row" aria-label="Google Sheet interim solution">
+            <div class="lane-title" id="googleLane">Google Sheet<br>Interim<br>Mode</div>
+            <div class="google-wrap">
+              <div class="google-grid" id="googleGrid"></div>
             </div>
           </section>
         </div>
@@ -1152,7 +1232,8 @@
           master: "Master<br>Lifecycle<br>(End-to-End)",
           support: "Supporting<br>Flows<br>(Runs Across)",
           roles: "Key Roles<br>(RACI)",
-          systems: "Systems &<br>Integrations"
+          systems: "Systems &<br>Integrations",
+          google: "Google Sheet<br>Interim<br>Mode"
         },
         detail: {
           click: "Click for detail",
@@ -1285,6 +1366,29 @@
           ["#c68105", "$", "Finance / ERP", "Budget, PO, Payments"],
           ["#0f3d91", "V", "Vendor Portal", "Quotes, PO Tracking, Delivery"]
         ],
+        googleSheet: [
+          {
+            type: "primary",
+            title: "Temporary Operating Mode",
+            body: "Use Google Sheet as a controlled MVP while ITSM, CMDB, MDM, monitoring, and integrations are being implemented. The goal is to standardize data, ownership, status, and handoff before platform migration."
+          },
+          {
+            title: "Core Tabs",
+            items: ["Request / Ticket Log", "Approval Tracker", "Asset Inventory / CMDB Lite", "Access Tracker", "Action Board", "KPI Dashboard"]
+          },
+          {
+            title: "How Work Runs",
+            items: ["Google Form or Service Desk records request.", "Owner updates status, due date, next action.", "Asset/access changes are linked by Ticket ID and Asset ID.", "Weekly review cleans overdue, pending approval, and data gaps."]
+          },
+          {
+            title: "Controls & Risks",
+            items: ["Dropdown status and protected master columns.", "Named owner for each tab and weekly data quality review.", "Evidence links in Google Drive for approval, handover, return, wipe, and vendor proof.", "Manual mode only, not final audit-grade ITSM."]
+          },
+          {
+            title: "Migration Path",
+            items: ["Use Sheet columns as future ITSM/CMDB field design.", "Pilot for 4-8 weeks, then migrate clean records to ServiceDesk Plus.", "Keep Sheet as import template and exception tracker during rollout."]
+          }
+        ],
         outcomesTitle: "Outcomes We Deliver",
         outcomes: [
           ["↻", "Better Experience", "Faster resolution, self-service, transparency"],
@@ -1387,7 +1491,8 @@
           master: "Vòng Đời<br>Tổng Thể<br>(End-to-End)",
           support: "Luồng<br>Hỗ Trợ<br>(Chạy Xuyên Suốt)",
           roles: "Vai Trò<br>Chính (RACI)",
-          systems: "Hệ Thống &<br>Tích Hợp"
+          systems: "Hệ Thống &<br>Tích Hợp",
+          google: "Google Sheet<br>Giải Pháp<br>Tạm Thời"
         },
         detail: {
           click: "Xem chi tiết",
@@ -1520,6 +1625,29 @@
           ["#c68105", "$", "Finance / ERP", "Budget, PO, payment"],
           ["#0f3d91", "V", "Vendor Portal", "Quote, PO tracking, delivery"]
         ],
+        googleSheet: [
+          {
+            type: "primary",
+            title: "Chế độ vận hành tạm thời",
+            body: "Dùng Google Sheet như MVP có kiểm soát trong lúc ITSM, CMDB, MDM, monitoring và integration cần thời gian triển khai. Mục tiêu là chuẩn hóa dữ liệu, owner, status và handoff trước khi migrate lên platform."
+          },
+          {
+            title: "Các tab cốt lõi",
+            items: ["Request / Ticket Log", "Approval Tracker", "Asset Inventory / CMDB Lite", "Access Tracker", "Action Board", "KPI Dashboard"]
+          },
+          {
+            title: "Cách vận hành",
+            items: ["Google Form hoặc Service Desk ghi nhận request.", "Owner cập nhật status, due date, next action.", "Thay đổi asset/access được link bằng Ticket ID và Asset ID.", "Review hằng tuần các mục overdue, pending approval và data gap."]
+          },
+          {
+            title: "Kiểm soát & rủi ro",
+            items: ["Dùng dropdown status và protect các cột master quan trọng.", "Có owner cho từng tab và review chất lượng dữ liệu hằng tuần.", "Gắn link evidence trên Google Drive cho approval, bàn giao, thu hồi, wipe và vendor proof.", "Đây là manual mode tạm thời, chưa thay thế ITSM audit-grade."]
+          },
+          {
+            title: "Đường migrate",
+            items: ["Dùng cột trong Sheet làm field design cho ITSM/CMDB.", "Pilot 4-8 tuần, sau đó migrate record sạch sang ServiceDesk Plus.", "Giữ Sheet làm import template và exception tracker trong giai đoạn rollout."]
+          }
+        ],
         outcomesTitle: "Kết Quả Mang Lại",
         outcomes: [
           ["↻", "Trải Nghiệm Tốt Hơn", "Xử lý nhanh hơn, self-service, minh bạch"],
@@ -1650,6 +1778,7 @@
       $("supportLane").innerHTML = t.lanes.support;
       $("rolesLane").innerHTML = t.lanes.roles;
       $("systemsLane").innerHTML = t.lanes.systems;
+      $("googleLane").innerHTML = t.lanes.google;
       $("supportGrid").innerHTML = t.supportFlows.map((item) => `
         <div class="support-card"><div class="icon">${item[0]}</div><div><b>${item[1]}</b><p>${item[2]}</p></div></div>
       `).join("");
@@ -1661,6 +1790,12 @@
       });
       $("systemsGrid").innerHTML = t.systems.map((item) => `
         <div class="system-card" style="--mark:${item[0]}"><div class="logo-mark">${item[1]}</div><div><b>${item[2]}</b><p>${item[3]}</p></div></div>
+      `).join("");
+      $("googleGrid").innerHTML = t.googleSheet.map((item) => `
+        <article class="google-card ${item.type === "primary" ? "primary" : ""}">
+          <b><span class="sheet-chip">G</span>${item.title}</b>
+          ${item.body ? `<p>${item.body}</p>` : `<ul>${item.items.map((entry) => `<li>${entry}</li>`).join("")}</ul>`}
+        </article>
       `).join("");
       $("outcomesPanel").innerHTML = `<h3>${t.outcomesTitle}</h3>` + t.outcomes.map((item) => `
         <div class="outcome"><div class="icon">${item[0]}</div><div><b>${item[1]}</b><span>${item[2]}</span></div></div>
